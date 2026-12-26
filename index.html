@@ -294,8 +294,8 @@ body { font-family: var(--font-sans); }
 }
 
 .result-card.safe {
-  background: rgba(0,200,100,0.12);
-  border: 1px solid rgba(0,200,100,0.3);
+  background: rgba(120,160,220,0.12);
+  border: 1px solid rgba(120,160,220,0.3);
 }
 
 .result-emoji {
@@ -311,7 +311,7 @@ body { font-family: var(--font-sans); }
 
 .result-card.danger .result-title { color: #ff6b6b; }
 .result-card.warning .result-title { color: #ffa500; }
-.result-card.safe .result-title { color: #00c864; }
+.result-card.safe .result-title { color: #9db8e8; }
 
 .result-desc {
   font-size: 14px;
@@ -400,13 +400,13 @@ body { font-family: var(--font-sans); }
     <div class="onboarding">
       <div class="shield-big pulse">🛡️</div>
       <h1 id="ob-title">Stay Safe Online</h1>
-      <p id="ob-desc">PhishRadar uses AI to detect scam messages, phishing links, and suspicious texts before they trick you.</p>
+      <p id="ob-desc">PhishRadar checks messages for common signs of scams and phishing before they trick you.</p>
       <div class="features">
         <div class="feature">
-          <div class="feature-icon blue">🤖</div>
+          <div class="feature-icon blue">🔎</div>
           <div class="feature-text">
-            <strong id="f1-title">AI-Powered Analysis</strong>
-            <span id="f1-desc">Real intelligence, not just keywords</span>
+            <strong id="f1-title">Rule-Based Check</strong>
+            <span id="f1-desc">Runs in your browser, nothing is sent</span>
           </div>
         </div>
         <div class="feature">
@@ -464,7 +464,7 @@ body { font-family: var(--font-sans); }
 
   <div class="loading-overlay" id="loading">
     <div class="spinner"></div>
-    <div class="loading-text" id="loading-text">Analyzing with AI...</div>
+    <div class="loading-text" id="loading-text">Checking...</div>
   </div>
 </div>
 
@@ -472,8 +472,8 @@ body { font-family: var(--font-sans); }
 const T = {
   en: {
     obTitle: 'Stay Safe Online',
-    obDesc: 'PhishRadar uses AI to detect scam messages, phishing links, and suspicious texts before they trick you.',
-    f1: 'AI-Powered Analysis', f1d: 'Real intelligence, not just keywords',
+    obDesc: 'PhishRadar checks messages for common signs of scams and phishing before they trick you.',
+    f1: 'Rule-Based Check', f1d: 'Runs in your browser, nothing is sent',
     f2: 'Instant Results', f2d: 'Get an answer in seconds',
     f3: '4 Languages', f3d: 'English, German, Arabic, Franco Arabic',
     obBtn: 'Get Started →',
@@ -486,13 +486,13 @@ const T = {
     back: 'Back',
     actionLabel: 'What to do',
     checkAgain: 'Check Another Message',
-    loading: 'Analyzing with AI...',
+    loading: 'Checking...',
     dir: 'ltr'
   },
   de: {
     obTitle: 'Bleib sicher online',
-    obDesc: 'PhishRadar erkennt mit KI betrügerische Nachrichten und Phishing-Links, bevor sie dich täuschen.',
-    f1: 'KI-Analyse', f1d: 'Echte Intelligenz, keine Schlüsselwörter',
+    obDesc: 'PhishRadar prüft Nachrichten auf typische Zeichen von Betrug und Phishing.',
+    f1: 'Regelbasierte Prüfung', f1d: 'Läuft im Browser, nichts wird gesendet',
     f2: 'Sofortige Ergebnisse', f2d: 'Antwort in Sekunden',
     f3: '4 Sprachen', f3d: 'Englisch, Deutsch, Arabisch, Franco-Arabisch',
     obBtn: 'Loslegen →',
@@ -505,13 +505,13 @@ const T = {
     back: 'Zurück',
     actionLabel: 'Was tun',
     checkAgain: 'Weitere Nachricht prüfen',
-    loading: 'KI analysiert...',
+    loading: 'Wird geprüft...',
     dir: 'ltr'
   },
   ar: {
     obTitle: 'ابقَ آمناً على الإنترنت',
-    obDesc: 'PhishRadar يستخدم الذكاء الاصطناعي للكشف عن الرسائل الاحتيالية وروابط التصيد قبل أن تقع في فخها.',
-    f1: 'تحليل بالذكاء الاصطناعي', f1d: 'ذكاء حقيقي وليس مجرد كلمات مفتاحية',
+    obDesc: 'PhishRadar يفحص الرسائل بحثاً عن علامات الاحتيال والتصيد المعروفة.',
+    f1: 'فحص بالقواعد', f1d: 'يعمل في متصفحك ولا يرسل أي شيء',
     f2: 'نتائج فورية', f2d: 'احصل على إجابة في ثوانٍ',
     f3: '4 لغات', f3d: 'الإنجليزية والألمانية والعربية والفرانكو',
     obBtn: 'ابدأ الآن →',
@@ -524,13 +524,13 @@ const T = {
     back: 'رجوع',
     actionLabel: 'ماذا تفعل',
     checkAgain: 'تحقق من رسالة أخرى',
-    loading: 'يحلل الذكاء الاصطناعي...',
+    loading: 'جارٍ الفحص...',
     dir: 'rtl'
   },
   fr: {
     obTitle: 'Koon amen online',
-    obDesc: 'PhishRadar biyesta2mel AI 3shan yektashef el messages el fake w el phishing 2abl ma te2a3 f el fakh.',
-    f1: 'Tahleel b AI', f1d: 'Mish bas keywords, deka2 7a2i2y',
+    obDesc: 'PhishRadar beyfa7as el messages w yedawar 3ala 3alamat el nasb w el phishing.',
+    f1: 'Fa7s bel rules', f1d: 'Sha8al fel browser, mafeesh 7aga betetba3at',
     f2: 'Neta2eg Fast', f2d: '3andak el rad f tawany',
     f3: '4 Lo3\'at', f3d: 'Englizy, Almany, 3araby, Franco',
     obBtn: 'Ebda2 Delwa2ty →',
@@ -543,7 +543,7 @@ const T = {
     back: 'Gar3',
     actionLabel: 'Eh el 7al',
     checkAgain: 'Eftahas message tany',
-    loading: 'AI biye7alel...',
+    loading: 'Bey-check...',
     dir: 'ltr'
   }
 };
@@ -597,79 +597,89 @@ function loadExample(type) {
   document.getElementById('msg-input').focus();
 }
 
-async function analyzeMessage() {
-  const msg = document.getElementById('msg-input').value.trim();
-  if (!msg) return;
-  
-  document.getElementById('loading').classList.add('show');
-  
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
-        messages: [{
-          role: 'user',
-          content: `You are a cybersecurity expert. Analyze this message for phishing, scams, or fraud. Reply ONLY with valid JSON in this exact format (no markdown, no backticks):
-{"risk":"danger|warning|safe","title":"short verdict (max 5 words)","description":"2-3 sentence explanation","action":"specific advice what to do"}
+// Rule-based check. It runs in the browser and sends the message nowhere.
+const RULES = [
+  { id: 'secret', score: 2, re: [
+    /(?<!\p{L})(password|passcode|pin|otp|cvv|card number|credit card|bank details|verification code|security code)(?!\p{L})/iu,
+    /(passwort|kennwort|kreditkarte|kartennummer|bankdaten|zugangsdaten|best[aä]tigungscode|(?<!\p{L})(pin|tan)(?!\p{L}))/iu,
+    /(كلمة السر|كلمة المرور|الرقم السري|بطاقة الائتمان|بيانات البنك|رمز التحقق|بيانات حسابك|الفيزا)/u,
+    /(?<!\p{L})(el password|el visa|credit card|ra2am el serri|el code)/iu ] },
+  { id: 'threat', score: 2, re: [
+    /(suspended|compromised|locked|blocked|deactivated|permanently deleted|unusual activity|suspicious activity|unauthori[sz]ed)/i,
+    /(gesperrt|eingeschr[aä]nkt|deaktiviert|gel[oö]scht|ungew[oö]hnliche aktivit|unbefugt|mahnung|inkasso)/iu,
+    /(ايقاف|موقوف|اوقف|معلق|تعليق|اختراق|حظر|محظور|اغلاق|نشاط مشبوه)/u,
+    /(ma2fool|maqfool|et2afal|hayet2efel|mawkoof|et3amal hack|etsara2)/i ] },
+  { id: 'money', score: 2, re: [
+    /(you (have )?won|winner|prize|lottery|free gift|refund|crypto|gift ?card|send money|western union)/i,
+    /(gewonnen|gewinn|preisgeld|r[uü]ckerstattung|erstattung|gutschein|geschenkkarte|[uü]berweisen|zollgeb[uü]hr)/iu,
+    /(ربحت|فزت|جائزة|مبروك|استرداد|حول المبلغ|تحويل المال|رسوم الجمارك)/u,
+    /(kasabt|rebe7t|mabrouk|gayza|7awel|ta7wil|felous)/i ] },
+  { id: 'urgent', score: 1, re: [
+    /(urgent|immediately|right now|within \d+ (hours|minutes)|act now|final warning|expires)/i,
+    /(dringend|sofort|umgehend|innerhalb von \d+|letzte warnung|l[aä]uft ab)/iu,
+    /(عاجل|فورا|حالا|الان|خلال \d+|اخر تحذير|قبل انتهاء)/u,
+    /(dlw2ty|delwa2ty|bsor3a|besor3a|fawran|3agel)/i ] },
+  { id: 'action', score: 1, re: [
+    /(click|tap here|verify|confirm your|log ?in|sign ?in|update your|call \+?\d|open the attachment)/i,
+    /(klick|best[aä]tig|verifizier|anmelden|einloggen|aktualisieren sie|rufen sie|anhang)/iu,
+    /(اضغط|انقر|تاكيد|اكد|تحقق من|سجل الدخول|حدث بياناتك|اتصل ب)/u,
+    /(dos 3ala|edghat|ad5al|2akked|a7ot|etasel)/i ] }
+];
 
-Message to analyze: ${msg}`
-        }]
-      })
-    });
-    
-    const data = await res.json();
-    const text = data.content[0].text;
-    let result;
-    try {
-      result = JSON.parse(text);
-    } catch(e) {
-      const clean = text.replace(/```json|```/g,'').trim();
-      result = JSON.parse(clean);
-    }
-    showResult(result);
-  } catch(e) {
-    showResult(localAnalysis(msg));
-  }
-  
-  document.getElementById('loading').classList.remove('show');
+const RESULT = {
+  en: { danger: 'Likely a scam', warning: 'Be careful', safe: 'No warning signs found', found: 'Warning signs: ', none: 'The rules found nothing suspicious. That does not prove the message is safe.',
+    secret: 'asks about passwords, codes or card details', threat: 'threatens your account', money: 'talks about prizes or money', urgent: 'pushes you to hurry', action: 'asks you to click, log in or call', link: 'contains a link', badlink: 'contains a suspicious link',
+    aDanger: 'Do not click, reply or pay. Contact the company yourself using its official website.', aWarning: 'Check who sent it before you click or share anything.', aSafe: 'If you did not expect this message, still check the sender.' },
+  de: { danger: 'Wahrscheinlich Betrug', warning: 'Vorsicht', safe: 'Keine Warnzeichen gefunden', found: 'Warnzeichen: ', none: 'Die Regeln haben nichts Verdächtiges gefunden. Das beweist nicht, dass die Nachricht sicher ist.',
+    secret: 'fragt nach Passwörtern, Codes oder Kartendaten', threat: 'droht mit Ihrem Konto', money: 'spricht von Gewinnen oder Geld', urgent: 'drängt zur Eile', action: 'fordert zum Klicken, Anmelden oder Anrufen auf', link: 'enthält einen Link', badlink: 'enthält einen verdächtigen Link',
+    aDanger: 'Nicht klicken, antworten oder zahlen. Kontaktieren Sie die Firma selbst über die offizielle Website.', aWarning: 'Prüfen Sie den Absender, bevor Sie klicken oder etwas teilen.', aSafe: 'Wenn Sie die Nachricht nicht erwartet haben, prüfen Sie trotzdem den Absender.' },
+  ar: { danger: 'غالباً رسالة احتيال', warning: 'كن حذراً', safe: 'لم نجد علامات تحذير', found: 'علامات التحذير: ', none: 'لم تجد القواعد شيئاً مشبوهاً، وهذا لا يثبت أن الرسالة آمنة.',
+    secret: 'تطلب كلمات سر أو رموزاً أو بيانات بطاقة', threat: 'تهدد حسابك', money: 'تتحدث عن جوائز أو أموال', urgent: 'تستعجلك', action: 'تطلب منك الضغط أو تسجيل الدخول أو الاتصال', link: 'تحتوي على رابط', badlink: 'تحتوي على رابط مشبوه',
+    aDanger: 'لا تضغط ولا ترد ولا تدفع. تواصل مع الشركة بنفسك من موقعها الرسمي.', aWarning: 'تأكد من المرسل قبل أن تضغط أو تشارك أي شيء.', aSafe: 'إذا لم تكن تتوقع الرسالة، تأكد من المرسل.' },
+  fr: { danger: 'Ghaleban nasb', warning: 'Khally balak', safe: 'Mafeesh 3alamat ta7zeer', found: '3alamat el ta7zeer: ', none: 'El rules mala2etsh 7aga, bas da mesh ma3nah en el message aman.',
+    secret: 'betetlob password aw code aw bayanat el card', threat: 'bet7added el account', money: 'betetkalem 3an gawayez aw felous', urgent: 'beta3geluk', action: 'betetlob tedoos aw ted5ol aw tetasel', link: 'feeha link', badlink: 'feeha link mashbooh',
+    aDanger: 'Matedossh, matrodsh w matedfa3sh. Kalem el sherka men el website el rasmy.', aWarning: 'Et2akked men el sender abl ma tedoos.', aSafe: 'Law mesh mestanny el message, et2akked men el sender.' }
+};
+
+function normalize(msg) {
+  // Drop Arabic vowel marks and unify alef so spelling variants still match.
+  return msg.replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا');
 }
 
-function localAnalysis(msg) {
-  const lower = msg.toLowerCase();
-  const dangerWords = ['click here','verify','suspended','urgent','password','credit card','bank account','compromised','immediately','pin'];
-  const score = dangerWords.filter(w => lower.includes(w)).length;
-  
-  if (score >= 3) return {
-    risk: 'danger',
-    title: '🚨 Likely a scam!',
-    description: 'This message contains multiple red flags commonly found in phishing and fraud attempts.',
-    action: 'Do not click any links. Do not provide any personal information. Delete the message immediately.'
-  };
-  if (score >= 1) return {
-    risk: 'warning',
-    title: '⚠️ Be careful',
-    description: 'This message has some suspicious elements. Proceed with caution.',
-    action: 'Do not click links without verifying the sender. Contact the organization directly through official channels.'
-  };
-  return {
-    risk: 'safe',
-    title: '✅ Looks safe',
-    description: 'No obvious phishing patterns detected in this message.',
-    action: 'Still be cautious. If something feels off, trust your instincts and verify the sender.'
-  };
+function checkLinks(msg) {
+  const links = msg.match(/(https?:\/\/|www\.)[^\s]+|(?<![@\p{L}])[a-z0-9-]+(\.[a-z0-9-]+)*\.(xyz|top|click|zip|info|ru|tk)(?![a-z])[^\s]*/giu) || [];
+  if (!links.length) return null;
+  const bad = links.some(l => /^http:\/\/|\/\/\d{1,3}(\.\d{1,3}){3}|@|xn--|bit\.ly|tinyurl|\.(xyz|top|click|zip|tk|ru)(\/|$)|(verify|secure|login|account)[-.]/i.test(l));
+  return bad ? 'badlink' : 'link';
+}
+
+function analyzeText(msg) {
+  const text = normalize(msg);
+  const hits = RULES.filter(r => r.re.some(x => x.test(text)));
+  const ids = hits.map(r => r.id);
+  let score = hits.reduce((n, r) => n + r.score, 0);
+  const link = checkLinks(msg);
+  if (link) { ids.push(link); score += link === 'badlink' ? 2 : 1; }
+  return { risk: score >= 4 ? 'danger' : score >= 2 ? 'warning' : 'safe', ids };
+}
+
+function analyzeMessage() {
+  const msg = document.getElementById('msg-input').value.trim();
+  if (!msg) return;
+  const { risk, ids } = analyzeText(msg);
+  const r = RESULT[currentLang];
+  showResult({
+    risk,
+    title: r[risk],
+    description: ids.length ? r.found + ids.map(i => r[i]).join(currentLang === 'ar' ? '، ' : ', ') + '.' : r.none,
+    action: risk === 'danger' ? r.aDanger : risk === 'warning' ? r.aWarning : r.aSafe
+  });
 }
 
 function showResult(result) {
   const card = document.getElementById('result-card');
   card.className = 'result-card ' + result.risk;
-  const emojis = { danger: '🚨', warning: '⚠️', safe: '✅' };
+  const emojis = { danger: '🚨', warning: '⚠️', safe: 'ℹ️' };
   document.getElementById('result-emoji').textContent = emojis[result.risk] || '⚠️';
   document.getElementById('result-title').textContent = result.title;
   document.getElementById('result-desc').textContent = result.description;
